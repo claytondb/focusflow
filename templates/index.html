@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - Pomodoro Productivity Timer</title>
+    <meta name="description" content="Free Pomodoro timer to boost your productivity. Focus better, achieve more.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Ad Slot -->
+        <div class="ad-slot ad-banner" id="ad-top" onclick="trackAdClick()">
+            <div class="ad-placeholder">
+                <span>Advertisement</span>
+                <p>Your Ad Here - Google AdSense Ready</p>
+                <!-- Replace with actual AdSense code:
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-XXXXXXXX"
+                     data-ad-slot="XXXXXXXX"
+                     data-ad-format="auto"></ins>
+                -->
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <header>
+            <h1>FocusFlow</h1>
+            <p class="tagline">Master your productivity with the Pomodoro Technique</p>
+        </header>
+
+        <main>
+            <!-- Timer Section -->
+            <div class="timer-container">
+                <div class="timer-display" id="timer">25:00</div>
+                <div class="timer-label" id="timer-label">Focus Time</div>
+
+                <div class="timer-controls">
+                    <button id="start-btn" class="btn btn-primary" onclick="startTimer()">Start</button>
+                    <button id="pause-btn" class="btn btn-secondary" onclick="pauseTimer()" style="display:none;">Pause</button>
+                    <button id="reset-btn" class="btn btn-outline" onclick="resetTimer()">Reset</button>
+                </div>
+
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="focus" onclick="setMode('focus')">Focus (25m)</button>
+                    <button class="mode-btn" data-mode="short" onclick="setMode('short')">Short Break (5m)</button>
+                    <button class="mode-btn" data-mode="long" onclick="setMode('long')">Long Break (15m)</button>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-container">
+                <h2>Today's Progress</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="pomodoros-today">0</div>
+                        <div class="stat-label">Pomodoros</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="focus-time">0m</div>
+                        <div class="stat-label">Focus Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Upsell -->
+            <div class="premium-banner">
+                <h3>Unlock Premium Features</h3>
+                <ul>
+                    <li>Export detailed productivity reports</li>
+                    <li>Custom timer durations</li>
+                    <li>Desktop notifications</li>
+                    <li>Sync across devices</li>
+                </ul>
+                <button class="btn btn-premium" onclick="showPremiumModal()">Upgrade for $4.99/month</button>
+            </div>
+
+            <!-- Support Section with Donation -->
+            <div class="support-section">
+                <p>Enjoying FocusFlow? Help us keep it free!</p>
+                <a href="#" onclick="trackDonation()" class="donate-btn">
+                    ☕ Buy me a coffee
+                </a>
+            </div>
+        </main>
+
+        <!-- Sidebar with Affiliate Products -->
+        <aside class="sidebar">
+            <h3>Boost Your Productivity</h3>
+
+            <div class="affiliate-card" onclick="trackAffiliate('book1')">
+                <div class="affiliate-badge">Recommended</div>
+                <h4>📚 Deep Work</h4>
+                <p>by Cal Newport</p>
+                <p class="affiliate-desc">Rules for focused success in a distracted world</p>
+                <span class="affiliate-link">View on Amazon →</span>
+            </div>
+
+            <div class="affiliate-card" onclick="trackAffiliate('book2')">
+                <h4>📖 Atomic Habits</h4>
+                <p>by James Clear</p>
+                <p class="affiliate-desc">Build good habits & break bad ones</p>
+                <span class="affiliate-link">View on Amazon →</span>
+            </div>
+
+            <div class="affiliate-card" onclick="trackAffiliate('timer')">
+                <h4>⏱️ Physical Timer</h4>
+                <p class="affiliate-desc">Tactile timer for distraction-free focus</p>
+                <span class="affiliate-link">View on Amazon →</span>
+            </div>
+
+            <div class="affiliate-card" onclick="trackAffiliate('headphones')">
+                <h4>🎧 Noise-Canceling Headphones</h4>
+                <p class="affiliate-desc">Block distractions, enhance focus</p>
+                <span class="affiliate-link">View on Amazon →</span>
+            </div>
+
+            <!-- Sidebar Ad Slot -->
+            <div class="ad-slot ad-sidebar" id="ad-sidebar" onclick="trackAdClick()">
+                <div class="ad-placeholder">
+                    <span>Ad Space</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 FocusFlow. Built with ❤️ for productivity enthusiasts.</p>
+            <p class="affiliate-disclosure">
+                Disclosure: Links to Amazon are affiliate links. We may earn a commission at no extra cost to you.
+            </p>
+        </footer>
+    </div>
+
+    <!-- Premium Modal -->
+    <div id="premium-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePremiumModal()">&times;</span>
+            <h2>Upgrade to Premium</h2>
+            <p>Get the most out of your productivity journey!</p>
+            <div class="pricing">
+                <div class="price">$4.99<span>/month</span></div>
+                <div class="price-annual">or $39.99/year (save 33%)</div>
+            </div>
+            <ul class="premium-features">
+                <li>✓ Unlimited history & analytics</li>
+                <li>✓ Export reports (PDF, CSV)</li>
+                <li>✓ Custom timer durations</li>
+                <li>✓ Desktop & mobile notifications</li>
+                <li>✓ Cloud sync</li>
+                <li>✓ No advertisements</li>
+            </ul>
+            <button class="btn btn-premium btn-large">Start 7-Day Free Trial</button>
+            <p class="trial-note">No credit card required for trial</p>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+
+    <!-- Google AdSense placeholder - replace with real code -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script>
+    -->
+</body>
+</html>
